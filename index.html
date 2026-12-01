@@ -1,0 +1,3744 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#142641">
+<title>TOEIC MISSION</title>
+
+<style>
+:root {
+  --navy: #142641;
+  --navy-light: #233d62;
+  --blue: #4776da;
+  --blue-light: #edf3ff;
+  --green: #168568;
+  --green-light: #e8f6ef;
+  --red: #c45151;
+  --red-light: #fff0f0;
+  --orange: #b77926;
+  --orange-light: #fff5e5;
+  --background: #f3f5f9;
+  --white: #ffffff;
+  --text: #17243a;
+  --muted: #788395;
+  --border: #e1e6ee;
+  --radius: 18px;
+  --shadow: 0 5px 24px rgba(20,38,65,.055);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+  line-height: 1.6;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:disabled {
+  opacity: .42;
+  cursor: not-allowed;
+}
+
+button:focus-visible, input:focus-visible {
+  outline: 3px solid #9db9ff;
+  outline-offset: 2px;
+}
+
+button {
+  border: 0;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+h2 {
+  font-size: 22px;
+  line-height: 1.4;
+}
+
+h3 {
+  font-size: 16px;
+}
+
+small {
+  color: var(--muted);
+}
+
+.header {
+  background: var(--navy);
+  color: white;
+  padding: 19px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.header-inner {
+  max-width: 520px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 1.8px;
+}
+
+.brand-sub {
+  color: #a6b9d7;
+  font-size: 10px;
+  letter-spacing: .7px;
+}
+
+.header-home {
+  background: rgba(255,255,255,.1);
+  color: white;
+  border: 1px solid rgba(255,255,255,.17);
+  border-radius: 10px;
+  padding: 8px 13px;
+  font-size: 12px;
+}
+
+main {
+  max-width: 550px;
+  margin: auto;
+  padding: 20px 16px 45px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+
+.hero {
+  background: linear-gradient(125deg,#142641,#2a4872);
+  color: white;
+  border: none;
+  padding: 25px;
+}
+
+.hero h2 {
+  font-size: 30px;
+  letter-spacing: -.7px;
+}
+
+.hero p, .hero small {
+  color: #bdcce2;
+}
+
+.eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  color: var(--blue);
+  margin-bottom: 7px;
+}
+
+.hero .eyebrow {
+  color: #a8c4ff;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.section-title {
+  margin: 23px 0 10px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+}
+
+.stack {
+  display: grid;
+  gap: 10px;
+}
+
+.progress {
+  height: 8px;
+  background: #e3e8ef;
+  border-radius: 30px;
+  overflow: hidden;
+  margin: 12px 0 7px;
+}
+
+.hero .progress {
+  background: rgba(255,255,255,.16);
+}
+
+.progress > div {
+  height: 100%;
+  background: var(--blue);
+  border-radius: 30px;
+  transition: width .25s;
+}
+
+.hero .progress > div {
+  background: #9bbdff;
+}
+
+.btn {
+  min-height: 45px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-weight: 750;
+  font-size: 14px;
+  background: var(--navy);
+  color: white;
+}
+
+.btn.full {
+  width: 100%;
+}
+
+.btn.blue {
+  background: var(--blue);
+}
+
+.btn.light {
+  color: var(--navy);
+  background: var(--blue-light);
+}
+
+.btn.outline {
+  background: white;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.btn.green {
+  background: var(--green-light);
+  color: var(--green);
+}
+
+.btn.red {
+  background: var(--red-light);
+  color: var(--red);
+}
+
+.btn.orange {
+  background: var(--orange-light);
+  color: var(--orange);
+}
+
+.btn.small {
+  min-height: 34px;
+  font-size: 12px;
+  padding: 7px 11px;
+}
+
+.input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 14px;
+  background: #fafbfd;
+  color: var(--text);
+  margin-top: 8px;
+  font-size: 16px;
+}
+
+.days {
+  display: grid;
+  gap: 9px;
+}
+
+.day {
+  text-align: left;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: white;
+  border: 1px solid var(--border);
+  padding: 13px;
+  border-radius: 13px;
+  color: var(--text);
+}
+
+.day.selected {
+  border: 2px solid var(--blue);
+  background: var(--blue-light);
+}
+
+.day-number {
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--blue);
+  letter-spacing: .5px;
+}
+
+.day-name {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.tag {
+  display: inline-block;
+  border-radius: 30px;
+  padding: 4px 9px;
+  background: #edf0f5;
+  color: #69778b;
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.tag.complete {
+  background: var(--green-light);
+  color: var(--green);
+}
+
+.tag.active {
+  background: var(--blue-light);
+  color: var(--blue);
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 15px;
+  gap: 13px;
+  color: var(--text);
+}
+
+.menu-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.icon-blue {
+  background: var(--blue-light);
+}
+
+.icon-green {
+  background: var(--green-light);
+}
+
+.icon-orange {
+  background: var(--orange-light);
+}
+
+.icon-gray {
+  background: #eef0f5;
+}
+
+.menu-text {
+  flex: 1;
+}
+
+.menu-text strong {
+  display: block;
+  font-size: 14px;
+}
+
+.menu-text span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.arrow {
+  color: var(--muted);
+  font-size: 22px;
+}
+
+.word-panel {
+  text-align: center;
+  padding: 30px 8px 22px;
+}
+
+.word {
+  font-size: clamp(27px,7vw,40px);
+  font-weight: 850;
+  letter-spacing: -1.3px;
+  overflow-wrap: anywhere;
+}
+
+.pos {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+  margin: 5px 0 14px;
+}
+
+.meaning {
+  font-size: 21px;
+  font-weight: 750;
+  margin: 16px 0 4px;
+}
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 17px 0;
+}
+
+.example {
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.example b {
+  color: var(--blue);
+}
+
+.translation {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+
+.rate-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 8px;
+}
+
+.rate-grid .btn {
+  padding: 12px 5px;
+  font-size: 12px;
+}
+
+.audio-btn {
+  background: var(--blue-light);
+  color: var(--blue);
+  border-radius: 25px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.option {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: white;
+  color: var(--text);
+  text-align: left;
+  font-weight: 650;
+}
+
+.option:hover, .option.selected {
+  background: var(--blue-light);
+  border-color: var(--blue);
+}
+
+.notice {
+  background: var(--blue-light);
+  color: #345385;
+  border-radius: 12px;
+  padding: 13px;
+  font-size: 13px;
+  margin: 12px 0;
+}
+
+.notice.warning {
+  background: var(--orange-light);
+  color: var(--orange);
+}
+
+.feedback {
+  border-radius: 13px;
+  padding: 15px;
+  margin: 14px 0;
+}
+
+.feedback.correct {
+  background: var(--green-light);
+  color: var(--green);
+}
+
+.feedback.wrong {
+  background: var(--red-light);
+  color: var(--red);
+}
+
+.stat {
+  background: #f6f8fb;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.stat-value {
+  font-size: 23px;
+  font-weight: 850;
+  color: var(--navy);
+  line-height: 1.5;
+}
+
+.stat-sub {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.report {
+  padding: 18px;
+  box-shadow: none;
+}
+
+.report-header {
+  text-align: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+
+.report-logo {
+  font-weight: 900;
+  letter-spacing: 2px;
+  font-size: 11px;
+  color: var(--blue);
+}
+
+.report-status {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -.6px;
+  color: var(--green);
+  margin: 4px 0;
+}
+
+.report-status.incomplete {
+  color: var(--orange);
+}
+
+.report-meta {
+  font-size: 12px;
+  margin: 5px 0;
+}
+
+.report .grid {
+  gap: 7px;
+  margin: 12px 0;
+}
+
+.report .stat {
+  padding: 8px 10px;
+}
+
+.report .stat-value {
+  font-size: 21px;
+}
+
+.report-check {
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 0;
+}
+
+.check-symbol {
+  font-weight: 900;
+  color: var(--green);
+}
+
+.check-symbol.pending {
+  color: var(--muted);
+}
+
+.mini-bar {
+  height: 6px;
+  background: #e6ebf1;
+  border-radius: 10px;
+  overflow: hidden;
+  flex: 1;
+}
+
+.mini-bar div {
+  background: var(--blue);
+  height: 100%;
+  border-radius: 10px;
+}
+
+.report-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+  font-size: 11px;
+}
+
+.report-bar-row span:first-child {
+  width: 67px;
+}
+
+.report-bar-row span:last-child {
+  width: 35px;
+  text-align: right;
+  font-weight: 750;
+}
+
+.report-footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border);
+  margin-top: 10px;
+}
+
+.capture-mode .header,
+.capture-mode .hide-on-capture,
+.capture-mode .footer {
+  display: none !important;
+}
+
+.capture-mode {
+  background: white;
+}
+
+.capture-mode main {
+  padding: 5px;
+}
+
+.capture-mode .report {
+  border: 0;
+  margin: 0 auto;
+  padding: 12px 15px;
+  max-width: 440px;
+}
+
+.capture-mode .report .grid {
+  margin: 8px 0;
+}
+
+.capture-mode .report-header {
+  padding-bottom: 7px;
+  margin-bottom: 6px;
+}
+
+.capture-mode .report-status {
+  font-size: 22px;
+}
+
+.capture-mode .report .stat {
+  padding: 5px 8px;
+}
+
+.capture-mode .report .stat-value {
+  font-size: 19px;
+}
+
+.error-row {
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+
+.error-row:last-child {
+  border-bottom: none;
+}
+
+.error-word {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.center {
+  text-align: center;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 25px 10px;
+  font-size: 14px;
+}
+
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 10px 0 25px;
+}
+
+.toast {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90vw;
+  background: var(--navy);
+  color: white;
+  border-radius: 12px;
+  padding: 12px 17px;
+  z-index: 100;
+  font-size: 13px;
+  box-shadow: var(--shadow);
+}
+
+.toast.show {
+  display: block;
+}
+
+@media(max-width:360px) {
+  main {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+  .brand {
+    font-size: 17px;
+  }
+
+  .rate-grid .btn {
+    font-size: 11px;
+  }
+}
+
+@media print {
+  .header, .hide-on-capture, .footer {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+  }
+
+  main {
+    padding: 0;
+  }
+
+  .report {
+    border: none;
+    box-shadow: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div>
+      <div class="brand">TOEIC MISSION</div>
+      <div class="brand-sub">SMALL STEPS. HIGHER SCORES.</div>
+    </div>
+    <button class="header-home" data-action="home">
+      HOME
+    </button>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<div class="footer">
+  TOEIC MISSION · Your daily vocabulary coach
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+
+<input id="backupInput"
+       type="file"
+       accept=".json,application/json"
+       hidden>
+
+<script>
+"use strict";
+
+/* ==================================================
+   1. BASIC SETTINGS
+   ================================================== */
+
+const CONFIG = {
+  storageKey: "toeic_mission_v1",
+  version: 1,
+  wordsPerDay: 20,
+  passingScore: 80,
+  reviewIntervals: [1, 3, 7, 14],
+  inactivitySeconds: 45
+};
+
+/* ==================================================
+   2. VOCABULARY DATABASE
+
+   Format:
+   Word | Part of speech | Accepted Korean meanings
+   | Collocation | Sentence with blank
+   | Korean translation | Context distractors
+
+   Korean answer variants are separated by "/".
+   Context distractors are separated by ",".
+
+   Each day contains 20 words.
+   Add new day objects to expand the course.
+   ================================================== */
+
+const COURSE = [
+{
+  title: "채용 및 인사",
+  english: "Recruitment & Human Resources",
+  words: `
+applicant|n.|지원자/신청자/응모자|qualified applicant|Each ______ must complete an online application form.|각 지원자는 온라인 지원서를 작성해야 한다.|salary,policy,department
+application|n.|지원서/신청서/신청/지원|submit an application|Please attach your resume to the ______ for the vacant position.|공석에 대한 지원서에 이력서를 첨부해 주세요.|salary,interview,personnel
+qualified|adj.|자격이 있는/적격의/유자격의/자격을 갖춘|qualified candidate|Only ______ candidates with the required license will be considered.|필수 자격증을 갖춘 적격 지원자만 고려될 것이다.|vacant,annual,temporary
+recruit|v.|채용하다/모집하다/채용/모집|recruit new employees|The company plans to ______ ten new engineers.|회사는 새로운 엔지니어 열 명을 채용할 계획이다.|resign,comply,retire
+vacancy|n.|공석/빈자리/결원/빈 자리|fill a vacancy|There is a ______ in the accounting department after Mr. Lee's departure.|이 씨가 떠난 후 회계 부서에 공석이 있다.|salary,benefit,qualification
+resume|n.|이력서|update a resume|Please include your previous work experience in your ______.|이력서에 이전 근무 경험을 포함해 주세요.|salary,orientation,vacancy
+candidate|n.|후보자/지원자/후보|shortlisted candidate|The final ______ for the position will be interviewed tomorrow.|그 직책의 최종 후보자는 내일 면접을 볼 것이다.|department,policy,benefit
+personnel|n.|직원/인력/인사/종업원|trained personnel|Only authorized ______ may enter the restricted laboratory.|허가된 직원만 제한된 실험실에 들어갈 수 있다.|salaries,benefits,applications
+supervisor|n.|감독자/관리자/상사/감독관|immediate supervisor|Employees must obtain permission from their immediate ______ before leaving early.|직원들은 조퇴하기 전에 직속 상사의 허가를 받아야 한다.|salary,vacancy,orientation
+probation|n.|수습/수습기간/수습 기간/시험근무|probation period|New employees will be on ______ for the first three months.|신입 직원은 처음 3개월 동안 수습 기간을 갖는다.|salary,qualification,personnel
+orientation|n.|오리엔테이션/신입 교육/신입교육/안내 교육/직무 안내|employee orientation|All new employees must attend an ______ session before starting work.|모든 신입 직원은 업무를 시작하기 전에 오리엔테이션에 참석해야 한다.|applicant,salary,vacancy
+promotion|n.|승진/판촉/홍보/판매촉진|receive a promotion|She received a ______ to a senior management position.|그녀는 고위 관리직으로 승진했다.|vacancy,probation,personnel
+salary|n.|급여/봉급/월급/연봉|annual salary|The position offers an annual ______ of sixty thousand dollars.|이 직책은 연간 6만 달러의 급여를 제공한다.|candidate,supervisor,orientation
+benefit|n.|혜택/이익/복리후생/복지|employee benefit|Health insurance is an important ______ offered to full-time employees.|건강보험은 정규직 직원에게 제공되는 중요한 혜택이다.|candidate,department,resume
+resign|v.|사직하다/사임하다/퇴사하다/사직/사임/퇴사|resign from a position|Mr. Kim decided to ______ from his position as director.|김 씨는 이사직에서 사임하기로 결정했다.|recruit,hire,assign
+retire|v.|은퇴하다/퇴직하다/은퇴/퇴직|retire at sixty-five|Many employees choose to ______ at the age of sixty-five.|많은 직원이 65세에 은퇴하기로 선택한다.|hire,submit,assign
+eligible|adj.|자격이 있는/적격의/대상이 되는/자격을 갖춘|eligible for benefits|Employees are ______ for paid leave after six months of service.|직원은 6개월 근무 후 유급휴가를 받을 자격이 있다.|vacant,temporary,annual
+temporary|adj.|임시의/일시적인/임시/일시적|temporary employee|We hired a ______ assistant for the two-week project.|우리는 2주간의 프로젝트를 위해 임시 보조 직원을 채용했다.|vacant,eligible,annual
+qualification|n.|자격/자격요건/자격 요건/자질|professional qualification|A teaching certificate is an essential ______ for this position.|교사 자격증은 이 직책의 필수 자격 요건이다.|salary,benefit,vacancy
+assign|v.|배정하다/할당하다/맡기다/지정하다/배정/할당|assign a task|The manager will ______ a different task to each team member.|관리자는 각 팀원에게 서로 다른 업무를 배정할 것이다.|resign,retire,attend
+`
+},
+{
+  title: "사무 및 업무",
+  english: "Office & Business Operations",
+  words: `
+submit|v.|제출하다/제출|submit a report|Please ______ your expense report by the end of the month.|월말까지 경비 보고서를 제출해 주세요.|attend,resign,arrive
+deadline|n.|마감일/기한/마감/마감기한/최종기한|meet a deadline|The ______ for submitting the report is next Friday.|보고서 제출 마감일은 다음 주 금요일이다.|equipment,document,procedure
+assignment|n.|과제/업무/임무/할당된 일|complete an assignment|The manager gave each employee a different ______ to complete.|관리자는 각 직원에게 서로 다른 업무를 주었다.|deadline,equipment,office
+procedure|n.|절차/과정/수속|follow a procedure|Please follow the standard ______ when processing customer complaints.|고객 불만을 처리할 때 표준 절차를 따라 주세요.|employee,salary,deadline
+document|n.|문서/서류|official document|You must sign the legal ______ before the agreement takes effect.|계약이 효력을 발휘하기 전에 법적 문서에 서명해야 한다.|deadline,equipment,department
+equipment|n.|장비/설비/기구|office equipment|The company purchased new computer ______ for the office.|회사는 사무실을 위해 새로운 컴퓨터 장비를 구매했다.|deadline,personnel,procedure
+efficient|adj.|효율적인/능률적인/효율적|efficient system|The new system is more ______ because it uses less time and energy.|새로운 시스템은 시간과 에너지를 덜 사용하므로 더 효율적이다.|vacant,annual,confidential
+maintenance|n.|유지/보수/유지보수/정비/관리|routine maintenance|The elevators will be unavailable during routine ______.|정기 점검 및 보수 중에는 엘리베이터를 이용할 수 없다.|assignment,deadline,permission
+department|n.|부서/부문/학과|sales department|Please contact the customer service ______ for assistance.|도움이 필요하면 고객 서비스 부서에 연락해 주세요.|deadline,document,equipment
+permission|n.|허가/허락/승인|obtain permission|You must obtain ______ before accessing the restricted files.|제한된 파일에 접근하기 전에 허가를 받아야 한다.|equipment,department,assignment
+approve|v.|승인하다/인가하다/찬성하다/승인|approve a request|The director must ______ the request before funds can be released.|자금이 지급되기 전에 이사가 요청을 승인해야 한다.|arrive,resign,attend
+confidential|adj.|기밀의/비밀의/기밀/비공개의|confidential information|The document contains ______ information that must not be shared.|그 문서에는 공유해서는 안 되는 기밀 정보가 들어 있다.|vacant,annual,temporary
+implement|v.|시행하다/실행하다/이행하다/실시하다/시행/실행|implement a policy|The company will ______ the new safety policy next month.|회사는 다음 달 새로운 안전 정책을 시행할 것이다.|resign,arrive,retire
+notify|v.|알리다/통지하다/통보하다/통지/통보|notify employees|Please ______ all employees of the change in office hours.|근무시간 변경 사항을 모든 직원에게 알려 주세요.|arrive,resign,retire
+available|adj.|이용 가능한/이용할 수 있는/구할 수 있는/가능한/사용 가능한|available resources|Free parking is ______ to all employees.|모든 직원이 무료 주차장을 이용할 수 있다.|vacant,confidential,annual
+assistance|n.|도움/지원/원조|provide assistance|Please ask the receptionist for ______ if you need help.|도움이 필요하면 접수 담당자에게 지원을 요청해 주세요.|deadline,equipment,permission
+responsible|adj.|책임이 있는/책임 있는/담당하는/책임지는|responsible for|She is ______ for managing the company's finances.|그녀는 회사의 재무 관리 업무를 담당한다.|vacant,confidential,annual
+accomplish|v.|달성하다/완수하다/성취하다/달성/완수|accomplish a goal|The team worked together to ______ its annual sales goal.|팀은 연간 판매 목표를 달성하기 위해 협력했다.|resign,arrive,retire
+requirement|n.|요건/필요조건/필요 조건/요구사항/요구 사항/조건|meet a requirement|A valid driver's license is a ______ for this job.|유효한 운전면허증은 이 직업의 필수 요건이다.|equipment,deadline,department
+authorize|v.|허가하다/승인하다/권한을 부여하다/허가/승인|authorize a payment|Only the financial director can ______ payments over ten thousand dollars.|재무 이사만 1만 달러를 초과하는 지급을 승인할 수 있다.|arrive,resign,retire
+`
+},
+{
+  title: "회의 및 일정",
+  english: "Meetings & Schedules",
+  words: `
+postpone|v.|연기하다/미루다/연기|postpone a meeting|Due to the storm, we must ______ the conference until next week.|폭풍으로 인해 회의를 다음 주까지 연기해야 한다.|attend,submit,recruit
+agenda|n.|안건/의제/회의 안건/의사일정|meeting agenda|The first item on today's ______ is the annual budget.|오늘의 첫 번째 회의 안건은 연간 예산이다.|venue,participant,appointment
+arrange|v.|준비하다/주선하다/마련하다/정리하다/배열하다/예약하다|arrange a meeting|Could you ______ transportation for our overseas visitors?|해외 방문객들을 위한 교통편을 마련해 주시겠어요?|resign,retire,comply
+attend|v.|참석하다/출석하다/참석/출석|attend a conference|All managers are required to ______ the annual conference.|모든 관리자는 연례 회의에 참석해야 한다.|submit,recruit,resign
+appointment|n.|약속/예약/임명/면담 약속|make an appointment|I have a dental ______ at three o'clock this afternoon.|오늘 오후 세 시에 치과 예약이 있다.|agenda,participant,venue
+venue|n.|장소/행사장/개최지/개최 장소/행사 장소|conference venue|The hotel was selected as the ______ for the international conference.|그 호텔은 국제회의 개최 장소로 선정되었다.|participant,agenda,deadline
+tentative|adj.|잠정적인/임시의/확정되지 않은/잠정적|tentative schedule|The date is still ______ and has not been officially confirmed.|날짜는 아직 잠정적이며 공식적으로 확정되지 않았다.|mandatory,annual,consecutive
+consecutive|adj.|연속적인/연속된/잇따른/연속적|consecutive days|The office will be closed for three ______ days.|사무실은 연속으로 3일 동안 문을 닫을 것이다.|confidential,eligible,efficient
+mandatory|adj.|의무적인/필수적인/강제적인/의무적/필수의|mandatory attendance|Attendance is ______, so every employee must participate.|참석은 의무적이므로 모든 직원이 참여해야 한다.|tentative,consecutive,vacant
+participant|n.|참가자/참여자/참석자|conference participant|Each ______ will receive a name badge at registration.|각 참가자는 등록 시 이름표를 받을 것이다.|venue,agenda,deadline
+confirm|v.|확인하다/확정하다/확인/확정|confirm a reservation|Please ______ your hotel reservation by replying to this email.|이 이메일에 답장하여 호텔 예약을 확인해 주세요.|attend,resign,recruit
+reschedule|v.|일정을 변경하다/일정을 조정하다/일정 변경/다시 일정을 잡다|reschedule an appointment|I need to ______ my appointment from Monday to Wednesday.|예약 일정을 월요일에서 수요일로 변경해야 한다.|attend,submit,recruit
+annual|adj.|연간의/매년의/연례의/연간/매년 열리는/1년의|annual conference|The ______ conference is held once every year.|연례 회의는 매년 한 번 개최된다.|tentative,confidential,vacant
+convenient|adj.|편리한/편한/편리하다|convenient time|Please choose a ______ time for our meeting that suits your schedule.|일정에 맞는 편리한 회의 시간을 선택해 주세요.|vacant,confidential,annual
+arrangement|n.|준비/ arrangements/ arrangements/주선/배치/합의|travel arrangement|She made a special ______ for transportation to the airport.|그녀는 공항까지의 교통편을 특별히 마련했다.|participant,salary,deadline
+conference|n.|회의/회담/학회/컨퍼런스|international conference|Researchers from twenty countries attended the scientific ______.|20개국의 연구자들이 과학 학회에 참석했다.|salary,document,equipment
+duration|n.|기간/지속시간/지속 시간/지속 기간|duration of a meeting|The expected ______ of the presentation is forty minutes.|발표의 예상 소요 시간은 40분이다.|participant,venue,salary
+session|n.|회기/시간/세션/수업/모임/회의 시간|training session|The morning training ______ begins at nine o'clock.|오전 교육 세션은 아홉 시에 시작한다.|salary,participant,equipment
+accommodate|v.|수용하다/편의를 제공하다/맞추다/숙박시키다/수용|accommodate guests|The conference room can ______ up to fifty people.|회의실은 최대 50명을 수용할 수 있다.|submit,resign,postpone
+notify|v.|알리다/통지하다/통보하다/통지/통보|notify attendees|Please ______ attendees of the venue change.|참석자들에게 행사 장소 변경을 알려 주세요.|retire,resign,arrive
+`
+},
+{
+  title: "구매 및 배송",
+  english: "Purchasing & Shipping",
+  words: `
+shipment|n.|배송/발송/선적/배송품/운송품|international shipment|Our latest ______ of goods will arrive at the port tomorrow.|최근 선적한 상품이 내일 항구에 도착할 것이다.|discount,receipt,warranty
+invoice|n.|청구서/송장/거래명세서/거래 명세서|issue an invoice|The supplier sent an ______ requesting payment for the goods.|공급업체가 상품 대금을 요청하는 청구서를 보냈다.|warehouse,inventory,shipment
+refund|n.|환불/환불금/반환금|request a refund|Customers may request a full ______ if the product is defective.|제품에 결함이 있으면 고객은 전액 환불을 요청할 수 있다.|warehouse,shipment,inventory
+supplier|n.|공급업체/공급자/납품업체/공급사|reliable supplier|We buy all our raw materials from a local ______.|우리는 모든 원자재를 현지 공급업체에서 구매한다.|invoice,receipt,discount
+purchase|v.|구매하다/구입하다/사다/구매/구입|purchase supplies|The office needs to ______ new printers for its staff.|사무실은 직원을 위한 새 프린터를 구매해야 한다.|resign,attend,retire
+inventory|n.|재고/재고품/재고목록/재고 목록|check inventory|The manager checks the ______ to see how many products are in stock.|관리자는 판매 가능한 제품 수량을 확인하기 위해 재고를 점검한다.|refund,discount,warranty
+warehouse|n.|창고/물류창고/물류 창고|distribution warehouse|The goods are stored in a large ______ near the airport.|상품은 공항 근처의 대형 창고에 보관된다.|invoice,receipt,discount
+defective|adj.|결함이 있는/불량의/불량인/하자가 있는/불완전한|defective product|Customers can return ______ products that do not function properly.|고객은 제대로 작동하지 않는 불량 제품을 반품할 수 있다.|annual,eligible,consecutive
+receipt|n.|영수증/수령/수취|keep a receipt|Please keep your ______ as proof of purchase.|구매 증빙을 위해 영수증을 보관해 주세요.|warehouse,supplier,shipment
+warranty|n.|보증/품질보증/품질 보증/보증서/보증기간|one-year warranty|The printer comes with a one-year ______ covering repair costs.|프린터에는 수리 비용을 보장하는 1년 보증이 제공된다.|warehouse,supplier,inventory
+deliver|v.|배달하다/배송하다/전달하다/납품하다/배달/배송|deliver a package|The courier will ______ the package to your home tomorrow.|택배 기사가 내일 소포를 집으로 배송할 것이다.|resign,retire,attend
+dispatch|v.|발송하다/파견하다/보내다/발송/파견|dispatch an order|We will ______ your order from our warehouse this afternoon.|오늘 오후 창고에서 주문 상품을 발송할 것이다.|resign,retire,attend
+quantity|n.|수량/양/분량|large quantity|Enter the desired ______ of items in the order form.|주문서에 원하는 상품 수량을 입력하세요.|warehouse,supplier,warranty
+merchandise|n.|상품/제품/판매 상품/판매상품|damaged merchandise|All ______ displayed in the store is available for purchase.|매장에 진열된 모든 상품은 구매할 수 있다.|refund,warranty,receipt
+bulk|adj.|대량의/대량/일괄적인|bulk order|Customers can save money by placing a ______ order for hundreds of items.|고객은 수백 개 상품을 대량 주문하여 비용을 절약할 수 있다.|vacant,confidential,tentative
+discount|n.|할인/할인액/할인율|offer a discount|Members receive a ten-percent ______ on all purchases.|회원은 모든 구매에 대해 10퍼센트 할인을 받는다.|warehouse,supplier,quantity
+replacement|n.|교체/대체품/교체품/대체/교체물|request a replacement|The company sent a ______ for the broken machine at no extra cost.|회사는 고장 난 기계의 교체품을 추가 비용 없이 보냈다.|receipt,discount,quantity
+outstanding|adj.|미결제의/미지불의/미납의/미해결의/뛰어난/탁월한|outstanding balance|Please pay the ______ balance on your account by Friday.|금요일까지 계좌의 미결제 잔액을 납부해 주세요.|vacant,confidential,eligible
+verify|v.|확인하다/검증하다/입증하다/확인/검증|verify an address|Please ______ your shipping address before placing the order.|주문하기 전에 배송 주소를 확인해 주세요.|resign,retire,attend
+reimburse|v.|상환하다/변상하다/환급하다/비용을 보상하다/비용을 돌려주다/상환|reimburse expenses|The company will ______ employees for approved travel expenses.|회사는 직원들에게 승인된 출장 경비를 상환할 것이다.|resign,retire,attend
+`
+},
+{
+  title: "마케팅 및 판매",
+  english: "Marketing & Sales",
+  words: `
+revenue|n.|수익/매출/매출액/수입|annual revenue|The company's annual ______ increased by twenty percent.|회사의 연간 매출액이 20퍼센트 증가했다.|brochure,advertisement,consumer
+launch|v.|출시하다/개시하다/시작하다/발표하다/출시/개시|launch a product|The company will ______ its new smartphone next month.|회사는 다음 달 새로운 스마트폰을 출시할 것이다.|resign,retire,attend
+advertisement|n.|광고/광고물|online advertisement|The company placed an ______ in a national newspaper.|회사는 전국 일간지에 광고를 게재했다.|consumer,revenue,competitor
+consumer|n.|소비자|consumer demand|The typical ______ compares prices before buying an expensive product.|일반적인 소비자는 비싼 제품을 구매하기 전에 가격을 비교한다.|brochure,revenue,advertisement
+competitive|adj.|경쟁력 있는/경쟁적인/경쟁력있는/경쟁적|competitive price|Our prices are ______ compared with those of other suppliers.|우리 가격은 다른 공급업체의 가격과 비교해 경쟁력이 있다.|vacant,confidential,consecutive
+survey|n.|설문조사/설문 조사/조사/설문|customer satisfaction survey|We conducted a ______ to collect customer opinions.|우리는 고객 의견을 수집하기 위해 설문조사를 실시했다.|revenue,consumer,profit
+expand|v.|확장하다/확대하다/늘리다/확장/확대|expand a business|The company plans to ______ its operations into overseas markets.|회사는 사업을 해외 시장으로 확대할 계획이다.|resign,retire,attend
+demand|n.|수요/요구|consumer demand|There is a growing ______ for environmentally friendly products.|친환경 제품에 대한 수요가 증가하고 있다.|brochure,advertisement,consumer
+strategy|n.|전략/계획/방책|marketing strategy|The marketing team developed a new ______ to attract younger customers.|마케팅 팀은 젊은 고객들을 유치하기 위한 새로운 전략을 개발했다.|consumer,profit,brochure
+campaign|n.|캠페인/운동/홍보 활동/홍보활동|advertising campaign|The advertising ______ will run on television for three months.|광고 캠페인은 3개월 동안 텔레비전에서 진행될 것이다.|consumer,profit,competitor
+potential|adj.|잠재적인/가능성이 있는/잠재적|potential customer|The sales team contacted ______ customers who might buy the product.|판매팀은 제품을 구매할 가능성이 있는 잠재 고객들에게 연락했다.|vacant,confidential,annual
+persuade|v.|설득하다/납득시키다/설득|persuade customers|The salesperson tried to ______ the customer to purchase the premium model.|판매원은 고객이 프리미엄 모델을 구매하도록 설득하려 했다.|resign,retire,attend
+brochure|n.|안내책자/안내 책자/소책자/브로셔/브로슈어|product brochure|The travel agency distributed a ______ describing its vacation packages.|여행사는 휴가 상품을 설명하는 안내 책자를 배포했다.|consumer,revenue,competitor
+competitor|n.|경쟁자/경쟁업체/경쟁사|major competitor|Our main ______ sells a similar product at a lower price.|우리의 주요 경쟁사는 유사한 제품을 더 저렴하게 판매한다.|brochure,revenue,advertisement
+forecast|n.|예측/전망/예보|sales forecast|The sales ______ predicts a ten-percent increase next quarter.|판매 전망은 다음 분기에 10퍼센트 증가할 것으로 예측한다.|brochure,consumer,competitor
+profitable|adj.|수익성 있는/수익성이 있는/이익이 되는/수익성있는/유익한|profitable business|The business became ______ after its revenue exceeded its expenses.|사업은 수익이 지출을 초과한 후 수익성을 갖게 되었다.|vacant,confidential,consecutive
+target|n.|목표/대상/표적|sales target|The sales team achieved its monthly ______ of one thousand units.|판매팀은 월간 판매 목표인 1,000개를 달성했다.|consumer,brochure,competitor
+attract|v.|끌어들이다/유치하다/끌다/매료시키다/유치|attract customers|The special discount is designed to ______ new customers.|특별 할인은 새로운 고객을 유치하기 위해 마련되었다.|resign,retire,attend
+evaluate|v.|평가하다/판단하다/평가|evaluate performance|The manager will ______ the effectiveness of the advertising campaign.|관리자는 광고 캠페인의 효과를 평가할 것이다.|resign,retire,attend
+increase|v.|증가하다/증가시키다/늘리다/오르다/증가/인상하다|increase sales|We hope the new campaign will ______ sales by fifteen percent.|우리는 새로운 캠페인이 판매량을 15퍼센트 증가시키기를 바란다.|resign,retire,attend
+`
+}
+];
+
+/* ==================================================
+   3. PREPARE VOCABULARY DATA
+   ================================================== */
+
+// Replace duplicated entry in Day 3 with a unique word.
+COURSE[2].words = COURSE[2].words.replace(
+  "notify|v.|알리다/통지하다/통보하다/통지/통보|notify attendees|Please ______ attendees of the venue change.|참석자들에게 행사 장소 변경을 알려 주세요.|retire,resign,arrive",
+  "punctual|adj.|시간을 잘 지키는/시간에 정확한/정시의|punctual attendance|Employees are expected to be ______ and arrive on time for meetings.|직원들은 시간을 잘 지켜 회의에 정시에 도착해야 한다.|confidential,vacant,annual"
+);
+
+COURSE[2].words = COURSE[2].words.replace(
+  "준비/ arrangements/ arrangements/주선/배치/합의",
+  "준비/주선/배치/합의/ arrangements"
+).replace("/ arrangements", "");
+
+const WORDS = [];
+const DAYS = [];
+
+COURSE.forEach((unit, dayIndex) => {
+
+  const ids = [];
+
+  unit.words.trim().split(/\n+/).forEach((line, index) => {
+
+    const [
+      word,
+      pos,
+      meanings,
+      collocation,
+      sentence,
+      translation,
+      distractors
+    ] = line.trim().split("|");
+
+    const id = `${dayIndex + 1}-${index + 1}`;
+
+    const entry = {
+      id,
+      day: dayIndex + 1,
+      word,
+      pos,
+      meanings: meanings.split("/").map(x => x.trim()),
+      collocation,
+      sentence,
+      translation,
+      distractors: distractors.split(",").map(x => x.trim())
+    };
+
+    WORDS.push(entry);
+    ids.push(id);
+  });
+
+  DAYS.push({
+    number: dayIndex + 1,
+    title: unit.title,
+    english: unit.english,
+    ids
+  });
+
+});
+
+const WORD_MAP = Object.fromEntries(
+  WORDS.map(w => [w.id, w])
+);
+
+/* ==================================================
+   4. UTILITIES
+   ================================================== */
+
+const $ = selector => document.querySelector(selector);
+
+function esc(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function shuffle(array) {
+  const result = [...array];
+
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+
+  return result;
+}
+
+function dateKey(date = new Date()) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function addDays(number) {
+  const date = new Date();
+  date.setDate(date.getDate() + number);
+  return dateKey(date);
+}
+
+function formatDate(value) {
+  if (!value) return "—";
+
+  const d = new Date(value);
+
+  if (Number.isNaN(d.getTime())) return "—";
+
+  return d.toLocaleString("ko-KR", {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false
+  });
+}
+
+function now() {
+  return new Date().toISOString();
+}
+
+function percent(done, total) {
+  return total ? Math.round(done / total * 100) : 100;
+}
+
+function minutes(seconds) {
+  if (!seconds) return "0분";
+  if (seconds < 60) return `${seconds}초`;
+  return `${Math.floor(seconds / 60)}분`;
+}
+
+function normalizeAnswer(value) {
+  return String(value || "")
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[\s.!?。·"'()]/g, "");
+}
+
+function checkMeaning(input, word) {
+  const accepted = word.meanings.map(normalizeAnswer);
+
+  const parts = String(input)
+    .split(/[,，;/]+/)
+    .map(normalizeAnswer)
+    .filter(Boolean);
+
+  return parts.length > 0 &&
+    parts.every(part => accepted.includes(part));
+}
+
+function getDay(number = state.selectedDay) {
+  return DAYS.find(d => d.number === Number(number));
+}
+
+function primaryMeaning(word) {
+  return word.meanings[0];
+}
+
+function toast(message) {
+  const el = $("#toast");
+
+  el.textContent = message;
+  el.classList.add("show");
+
+  clearTimeout(toast.timer);
+
+  toast.timer = setTimeout(() => {
+    el.classList.remove("show");
+  }, 2800);
+}
+
+function progressBar(value) {
+  const safe = Math.min(100, Math.max(0, value));
+
+  return `
+    <div class="progress">
+      <div style="width:${safe}%"></div>
+    </div>
+  `;
+}
+
+function stat(label, value, subtitle = "") {
+  return `
+    <div class="stat">
+      <div class="stat-label">${esc(label)}</div>
+      <div class="stat-value">${esc(value)}</div>
+      ${subtitle
+        ? `<div class="stat-sub">${esc(subtitle)}</div>`
+        : ""}
+    </div>
+  `;
+}
+
+/* ==================================================
+   5. LOCAL STORAGE
+   ================================================== */
+
+let storageAvailable = true;
+
+function freshState() {
+  return {
+    version: CONFIG.version,
+    name: "",
+    selectedDay: 1,
+    view: "home",
+    sessions: {},
+    wordRecords: {}
+  };
+}
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(CONFIG.storageKey);
+
+    if (!saved) return freshState();
+
+    const parsed = JSON.parse(saved);
+
+    if (
+      parsed.version === CONFIG.version &&
+      parsed.sessions &&
+      parsed.wordRecords
+    ) {
+      return {
+        ...freshState(),
+        ...parsed
+      };
+    }
+
+  } catch (error) {
+    storageAvailable = false;
+    console.warn(error);
+  }
+
+  return freshState();
+}
+
+let state = loadState();
+
+if (!getDay(state.selectedDay)) {
+  state.selectedDay = 1;
+  state.view = "home";
+}
+
+function save() {
+  try {
+    localStorage.setItem(
+      CONFIG.storageKey,
+      JSON.stringify(state)
+    );
+    storageAvailable = true;
+  } catch (error) {
+    storageAvailable = false;
+    console.warn("Unable to save learning data", error);
+  }
+}
+
+function session() {
+  return state.sessions[state.selectedDay] || null;
+}
+
+function dueReviewIds(dayNumber) {
+  const today = dateKey();
+
+  return Object.entries(state.wordRecords)
+    .filter(([id, record]) => {
+      const word = WORD_MAP[id];
+
+      return word &&
+        word.day !== Number(dayNumber) &&
+        record.due <= today;
+    })
+    .sort((a, b) => a[1].due.localeCompare(b[1].due))
+    .map(([id]) => id);
+}
+
+function ensureSession() {
+
+  if (!state.name.trim()) {
+    toast("학습자 이름을 먼저 입력해 주세요.");
+    $("#learnerName")?.focus();
+    return null;
+  }
+
+  if (!session()) {
+
+    state.sessions[state.selectedDay] = {
+      day: state.selectedDay,
+      name: state.name.trim(),
+      startedAt: now(),
+      updatedAt: now(),
+      completedAt: null,
+
+      learned: {},
+      reviewIds: dueReviewIds(state.selectedDay),
+      reviewDone: {},
+
+      reviewFeedback: null,
+      fixFeedback: null,
+
+      pending: {},
+      errors: {},
+
+      attempts: [],
+      currentTest: null,
+
+      activeSeconds: 0
+    };
+
+    save();
+  }
+
+  return session();
+}
+
+function touchSession() {
+  const s = session();
+
+  if (!s) return;
+
+  s.updatedAt = now();
+  refreshCompletion();
+  save();
+}
+
+/* ==================================================
+   6. SPACED REPETITION
+   ================================================== */
+
+function seedWord(id, rating) {
+
+  if (!state.wordRecords[id]) {
+
+    state.wordRecords[id] = {
+      level: 0,
+      due: addDays(1),
+      lastPractice: dateKey(),
+      wrongCount: 0,
+      rating
+    };
+
+  } else {
+    state.wordRecords[id].rating = rating;
+  }
+}
+
+function registerResult(id, correct) {
+
+  if (!state.wordRecords[id]) {
+    seedWord(id, "hard");
+  }
+
+  const r = state.wordRecords[id];
+  const today = dateKey();
+
+  if (!correct) {
+
+    r.level = 0;
+    r.due = addDays(1);
+    r.lastPractice = today;
+    r.wrongCount += 1;
+
+    const s = session();
+
+    if (s) {
+      s.errors[id] = (s.errors[id] || 0) + 1;
+      s.pending[id] = true;
+    }
+
+  } else if (r.lastPractice !== today) {
+
+    r.level = Math.min(
+      r.level + 1,
+      CONFIG.reviewIntervals.length - 1
+    );
+
+    r.due = addDays(CONFIG.reviewIntervals[r.level]);
+    r.lastPractice = today;
+
+  }
+
+  save();
+}
+
+/* ==================================================
+   7. MISSION COMPLETION
+   ================================================== */
+
+function missionStatus(s) {
+
+  if (!s) {
+    return {
+      learned: false,
+      reviewed: false,
+      passed: false,
+      corrected: false,
+      complete: false
+    };
+  }
+
+  const day = getDay(s.day);
+  const latest = s.attempts.at(-1);
+
+  const learned =
+    Object.keys(s.learned).length === day.ids.length;
+
+  const reviewed =
+    s.reviewIds.every(id => s.reviewDone[id]);
+
+  const passed =
+    Boolean(latest) &&
+    latest.score >= CONFIG.passingScore;
+
+  const corrected =
+    Boolean(latest) &&
+    Object.keys(s.pending).length === 0;
+
+  return {
+    learned,
+    reviewed,
+    passed,
+    corrected,
+    complete: learned &&
+      reviewed &&
+      passed &&
+      corrected &&
+      !s.currentTest
+  };
+}
+
+function refreshCompletion() {
+  const s = session();
+
+  if (!s) return;
+
+  if (missionStatus(s).complete) {
+    s.completedAt = s.completedAt || now();
+  } else {
+    s.completedAt = null;
+  }
+}
+
+/* ==================================================
+   8. ENGLISH AUDIO
+   ================================================== */
+
+function speak(text) {
+
+  if (!("speechSynthesis" in window)) {
+    toast("이 브라우저에서는 음성 재생을 지원하지 않습니다.");
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(text);
+
+  utterance.lang = "en-US";
+  utterance.rate = 0.88;
+
+  const voices = speechSynthesis.getVoices();
+
+  const englishVoice =
+    voices.find(v => v.lang === "en-US" && v.localService) ||
+    voices.find(v => v.lang === "en-US") ||
+    voices.find(v => v.lang.startsWith("en"));
+
+  if (englishVoice) {
+    utterance.voice = englishVoice;
+  }
+
+  utterance.onerror = () => {
+    toast("음성 재생을 확인해 주세요.");
+  };
+
+  speechSynthesis.speak(utterance);
+}
+
+/* ==================================================
+   9. NAVIGATION
+   ================================================== */
+
+function navigate(view, create = false) {
+
+  if (create && !ensureSession()) return;
+
+  document.body.classList.remove("capture-mode");
+
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
+
+  state.view = view;
+
+  save();
+  render();
+
+  window.scrollTo(0, 0);
+}
+
+function render() {
+
+  const app = $("#app");
+
+  if (!session() &&
+      !["home", "errors", "settings"].includes(state.view)) {
+    state.view = "home";
+  }
+
+  switch (state.view) {
+
+    case "learn":
+      app.innerHTML = renderLearn();
+      break;
+
+    case "review":
+      app.innerHTML = renderPractice("review");
+      break;
+
+    case "fix":
+      app.innerHTML = renderPractice("fix");
+      break;
+
+    case "test":
+      app.innerHTML = renderTest();
+      break;
+
+    case "testResult":
+      app.innerHTML = renderTestResult();
+      break;
+
+    case "report":
+      app.innerHTML = renderReport();
+      break;
+
+    case "errors":
+      app.innerHTML = renderErrors();
+      break;
+
+    case "settings":
+      app.innerHTML = renderSettings();
+      break;
+
+    default:
+      app.innerHTML = renderHome();
+
+  }
+
+  if (!storageAvailable) {
+    app.insertAdjacentHTML("afterbegin", `
+      <div class="notice warning">
+        브라우저 저장 기능을 사용할 수 없습니다.
+        학습 기록이 종료 후 사라질 수 있습니다.
+        설정에서 백업 파일을 저장하세요.
+      </div>
+    `);
+  }
+}
+
+/* ==================================================
+   10. HOME SCREEN
+   ================================================== */
+
+function menuButton(icon, color, title, subtitle,
+                    action, disabled = false) {
+
+  return `
+    <button class="menu"
+            data-action="${action}"
+            ${disabled ? "disabled" : ""}>
+      <div class="menu-icon icon-${color}">
+        ${icon}
+      </div>
+      <div class="menu-text">
+        <strong>${esc(title)}</strong>
+        <span>${esc(subtitle)}</span>
+      </div>
+      <div class="arrow">›</div>
+    </button>
+  `;
+}
+
+function renderHome() {
+
+  const day = getDay();
+  const s = session();
+
+  const learned = s ? Object.keys(s.learned).length : 0;
+
+  const due = s
+    ? s.reviewIds.filter(id => !s.reviewDone[id]).length
+    : dueReviewIds(day.number).length;
+
+  const pending = s ? Object.keys(s.pending).length : 0;
+  const latest = s?.attempts.at(-1);
+  const status = missionStatus(s);
+
+  const totalLearned = Object.values(state.sessions)
+    .reduce((sum, item) =>
+      sum + Object.keys(item.learned).length, 0);
+
+  const completedDays = Object.values(state.sessions)
+    .filter(item => missionStatus(item).complete).length;
+
+  return `
+    <section class="card">
+
+      <div class="eyebrow">MY PROFILE</div>
+
+      <h3>학습자 이름</h3>
+
+      <input id="learnerName"
+             class="input"
+             type="text"
+             maxlength="30"
+             placeholder="이름 또는 학습자 코드"
+             value="${esc(state.name)}"
+             autocomplete="off">
+
+      <p class="muted" style="margin-top:8px">
+        이름은 현재 기기에만 저장되며 결과 보고서에 표시됩니다.
+      </p>
+
+    </section>
+
+    <section class="card hero">
+
+      <div class="eyebrow">
+        ${status.complete ? "MISSION COMPLETE" : "TODAY'S MISSION"}
+      </div>
+
+      <h2>Day ${String(day.number).padStart(2, "0")}</h2>
+
+      <strong>${esc(day.english)}</strong>
+
+      <p>${esc(day.title)}</p>
+
+      ${progressBar(percent(learned, day.ids.length))}
+
+      <div class="between">
+        <small>${learned} / ${day.ids.length} words</small>
+        <small>${percent(learned, day.ids.length)}% 학습</small>
+      </div>
+
+    </section>
+
+    <div class="grid">
+
+      ${stat("누적 신규 학습",
+        `${totalLearned}개`,
+        `전체 ${WORDS.length}개`)}
+
+      ${stat("완료 미션",
+        `${completedDays}/${DAYS.length}`,
+        "Daily missions")}
+
+    </div>
+
+    <div class="section-title">학습 범위 선택</div>
+
+    <div class="days">
+
+      ${DAYS.map(d => {
+
+        const item = state.sessions[d.number];
+
+        const done = item
+          ? Object.keys(item.learned).length
+          : 0;
+
+        const complete = missionStatus(item).complete;
+
+        return `
+          <button class="day
+                    ${day.number === d.number ? "selected" : ""}"
+                  data-action="selectDay"
+                  data-day="${d.number}">
+
+            <div class="row">
+              <div class="day-number">
+                DAY ${String(d.number).padStart(2,"0")}
+              </div>
+
+              <div>
+                <div class="day-name">${esc(d.title)}</div>
+                <small>${done}/${d.ids.length}단어</small>
+              </div>
+            </div>
+
+            <span class="tag
+              ${complete ? "complete" : item ? "active" : ""}">
+
+              ${complete
+                ? "완료"
+                : item
+                  ? "진행 중"
+                  : "미시작"}
+
+            </span>
+
+          </button>
+        `;
+
+      }).join("")}
+
+    </div>
+
+    <div class="section-title">Today's Study</div>
+
+    <div class="stack">
+
+      ${menuButton(
+        "↻", "green",
+        "STEP 1. 맞춤 복습",
+        due
+          ? `복습 예정 어휘 ${due}개`
+          : "복습 예정 어휘 없음",
+        "review",
+        Boolean(s?.currentTest)
+      )}
+
+      ${menuButton(
+        "Aa", "blue",
+        "STEP 2. 신규 단어 학습",
+        `${learned}/${day.ids.length}단어 학습 완료`,
+        "learn",
+        Boolean(s?.currentTest)
+      )}
+
+      ${menuButton(
+        "✓", "orange",
+        "STEP 3. Daily Test",
+        s?.currentTest
+          ? "중단한 테스트 이어서 풀기"
+          : latest
+            ? `최근 점수 ${latest.score}점 · 재시험 가능`
+            : "의미 회상 · 인식 · 문맥 적용",
+        "startTest"
+      )}
+
+      ${menuButton(
+        "!", "gray",
+        "STEP 4. 취약 단어 재학습",
+        `${pending}개 복습 필요`,
+        "fix",
+        Boolean(s?.currentTest)
+      )}
+
+      ${menuButton(
+        "▤", "blue",
+        "STEP 5. 학습 결과 보고서",
+        "결과 화면 캡처 후 선생님에게 제출",
+        "report"
+      )}
+
+    </div>
+
+    ${s?.currentTest ? `
+      <div class="notice">
+        진행 중인 테스트를 완료한 후 다른 학습 활동을 이용할 수 있습니다.
+      </div>
+    ` : ""}
+
+    <div class="section-title">My Vocabulary</div>
+
+    <div class="stack">
+
+      ${menuButton(
+        "☆", "orange",
+        "누적 오답노트",
+        "취약 어휘 및 다음 복습 일정",
+        "errors",
+        Boolean(s?.currentTest)
+      )}
+
+      ${menuButton(
+        "⚙", "gray",
+        "설정 및 데이터 관리",
+        "백업 · 복원 · 저장 기록 초기화",
+        "settings"
+      )}
+
+    </div>
+
+    <div class="notice">
+      일일 미션 기준: 신규 어휘 학습 및 예정 복습 완료,
+      테스트 ${CONFIG.passingScore}점 이상,
+      취약 어휘 재학습 완료.
+    </div>
+  `;
+}
+
+/* ==================================================
+   11. FLASHCARD LEARNING
+   ================================================== */
+
+function renderLearn() {
+
+  const s = session();
+  const day = getDay();
+
+  const nextId = day.ids.find(id => !s.learned[id]);
+
+  const done = Object.keys(s.learned).length;
+
+  if (!nextId) {
+
+    return `
+      <section class="card center">
+
+        <div class="eyebrow">VOCABULARY COMPLETE</div>
+
+        <div style="font-size:48px;color:var(--green)">
+          ✓
+        </div>
+
+        <h2>신규 어휘 학습 완료!</h2>
+
+        <p class="muted" style="margin:10px 0 20px">
+          Day ${day.number}의 ${day.ids.length}개 단어를
+          모두 학습했습니다.
+        </p>
+
+        <div class="stack">
+          <button class="btn full"
+                  data-action="startTest">
+            Daily Test 시작
+          </button>
+
+          <button class="btn outline full"
+                  data-action="home">
+            홈으로 돌아가기
+          </button>
+        </div>
+
+      </section>
+    `;
+  }
+
+  const word = WORD_MAP[nextId];
+
+  const example = esc(word.sentence)
+    .replace("______", `<b>${esc(word.word)}</b>`);
+
+  return `
+    <section class="card">
+
+      <div class="between">
+
+        <div class="eyebrow">DAY ${day.number} · FLASHCARD</div>
+
+        <span class="tag">${done + 1}/${day.ids.length}</span>
+
+      </div>
+
+      ${progressBar(percent(done, day.ids.length))}
+
+      <div class="word-panel">
+
+        <div class="word">${esc(word.word)}</div>
+
+        <div class="pos">${esc(word.pos)}</div>
+
+        <button class="audio-btn"
+                data-action="speakWord"
+                data-id="${word.id}">
+          🔊 단어 듣기
+        </button>
+
+        <div class="meaning">
+          ${esc(word.meanings.slice(0,3).join(", "))}
+        </div>
+
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="eyebrow">COLLOCATION</div>
+
+      <p class="example">
+        <strong>${esc(word.collocation)}</strong>
+      </p>
+
+      <div class="divider"></div>
+
+      <div class="between">
+        <div class="eyebrow">TOEIC EXAMPLE</div>
+
+        <button class="audio-btn"
+                data-action="speakSentence"
+                data-id="${word.id}">
+          🔊 예문 듣기
+        </button>
+      </div>
+
+      <p class="example">${example}</p>
+
+      <p class="translation">
+        ${esc(word.translation)}
+      </p>
+
+      <div class="divider"></div>
+
+      <p class="center muted" style="margin-bottom:12px">
+        이 단어를 얼마나 알고 있나요?
+      </p>
+
+      <div class="rate-grid">
+
+        <button class="btn red"
+                data-action="rate"
+                data-id="${word.id}"
+                data-rating="again">
+          모르겠어요
+        </button>
+
+        <button class="btn orange"
+                data-action="rate"
+                data-id="${word.id}"
+                data-rating="hard">
+          헷갈려요
+        </button>
+
+        <button class="btn green"
+                data-action="rate"
+                data-id="${word.id}"
+                data-rating="good">
+          알고 있어요
+        </button>
+
+      </div>
+
+    </section>
+
+    <button class="btn outline full"
+            data-action="home">
+      저장하고 나가기
+    </button>
+  `;
+}
+
+function rateWord(id, rating) {
+
+  const s = session();
+
+  if (!s || s.learned[id] || !getDay().ids.includes(id)) {
+    return;
+  }
+
+  s.learned[id] = rating;
+
+  seedWord(id, rating);
+
+  if (rating !== "good") {
+    s.pending[id] = true;
+  }
+
+  touchSession();
+  render();
+  window.scrollTo(0, 0);
+}
+
+/* ==================================================
+   12. REVIEW AND REMEDIATION
+   ================================================== */
+
+function practiceId(mode) {
+
+  const s = session();
+
+  if (mode === "review") {
+
+    if (s.reviewFeedback) {
+      return s.reviewFeedback.id;
+    }
+
+    return s.reviewIds.find(id => !s.reviewDone[id]);
+
+  }
+
+  if (s.fixFeedback) {
+    return s.fixFeedback.id;
+  }
+
+  return Object.keys(s.pending)[0];
+}
+
+function renderPractice(mode) {
+
+  const s = session();
+  const id = practiceId(mode);
+  const isReview = mode === "review";
+
+  const title = isReview
+    ? "Spaced Review"
+    : "Weak Word Practice";
+
+  if (!id) {
+
+    return `
+      <section class="card center">
+
+        <div class="eyebrow">${title}</div>
+
+        <div style="font-size:42px;color:var(--green)">✓</div>
+
+        <h2>
+          ${isReview
+            ? "예정된 복습 완료!"
+            : "취약 단어 재학습 완료!"}
+        </h2>
+
+        <p class="muted" style="margin:12px 0">
+          현재 복습해야 할 단어가 없습니다.
+        </p>
+
+        <div class="stack">
+
+          <button class="btn full"
+                  data-action="${isReview ? "learn" : "report"}">
+            ${isReview ? "신규 단어 학습" : "결과 보고서 확인"}
+          </button>
+
+          <button class="btn outline full"
+                  data-action="home">
+            홈으로
+          </button>
+
+        </div>
+
+      </section>
+    `;
+  }
+
+  const word = WORD_MAP[id];
+
+  const feedback = isReview
+    ? s.reviewFeedback
+    : s.fixFeedback;
+
+  const remaining = isReview
+    ? s.reviewIds.filter(x => !s.reviewDone[x]).length
+    : Object.keys(s.pending).length;
+
+  return `
+    <section class="card">
+
+      <div class="between">
+        <div class="eyebrow">${title}</div>
+        <span class="tag">남은 어휘 ${remaining}개</span>
+      </div>
+
+      <div class="word-panel">
+        <div class="word">${esc(word.word)}</div>
+
+        <div class="pos">${esc(word.pos)}</div>
+
+        <button class="audio-btn"
+                data-action="speakWord"
+                data-id="${id}">
+          🔊 발음 듣기
+        </button>
+      </div>
+
+      ${feedback ? `
+
+        <div class="feedback
+             ${feedback.correct ? "correct" : "wrong"}">
+
+          <strong>
+            ${feedback.correct ? "Correct!" : "다시 기억해 보세요."}
+          </strong>
+
+          <p>입력한 답: ${esc(feedback.given || "모르겠어요")}</p>
+
+          <p>
+            정답: ${esc(word.meanings.join(", "))}
+          </p>
+
+        </div>
+
+        <div class="eyebrow">COLLOCATION</div>
+
+        <p>${esc(word.collocation)}</p>
+
+        <div class="divider"></div>
+
+        <p class="example">
+          ${esc(word.sentence.replace("______", word.word))}
+        </p>
+
+        <p class="translation">${esc(word.translation)}</p>
+
+        <button class="btn full"
+                style="margin-top:18px"
+                data-action="practiceNext"
+                data-mode="${mode}">
+          다음
+        </button>
+
+      ` : `
+
+        <p class="center muted">
+          선택지 없이 한국어 의미를 떠올려 보세요.
+        </p>
+
+        <input class="input"
+               id="practiceAnswer"
+               placeholder="한국어 뜻 입력"
+               autocomplete="off">
+
+        <div class="grid" style="margin-top:12px">
+
+          <button class="btn outline"
+                  data-action="practiceSkip"
+                  data-mode="${mode}">
+            모르겠어요
+          </button>
+
+          <button class="btn"
+                  data-action="practiceSubmit"
+                  data-mode="${mode}">
+            정답 확인
+          </button>
+
+        </div>
+
+      `}
+
+      <div class="notice">
+        ${isReview
+          ? "정답 여부에 따라 다음 복습 일정이 조정됩니다."
+          : "취약 단어는 뜻을 다시 정확히 기억할 때까지 반복됩니다."}
+      </div>
+
+    </section>
+
+    <button class="btn outline full"
+            data-action="home">
+      저장하고 나가기
+    </button>
+  `;
+}
+
+function gradePractice(mode, answer) {
+
+  const s = session();
+  const id = practiceId(mode);
+
+  if (!s || !id) return;
+
+  const feedbackKey = mode === "review"
+    ? "reviewFeedback"
+    : "fixFeedback";
+
+  if (s[feedbackKey]) return;
+
+  const word = WORD_MAP[id];
+
+  const correct = checkMeaning(answer, word);
+
+  registerResult(id, correct);
+
+  s[feedbackKey] = {
+    id,
+    given: answer,
+    correct
+  };
+
+  touchSession();
+  render();
+}
+
+function advancePractice(mode) {
+
+  const s = session();
+
+  const key = mode === "review"
+    ? "reviewFeedback"
+    : "fixFeedback";
+
+  const result = s[key];
+
+  if (!result) return;
+
+  if (mode === "review") {
+
+    s.reviewDone[result.id] = true;
+
+    if (result.correct) {
+      delete s.pending[result.id];
+    }
+
+  } else if (result.correct) {
+
+    delete s.pending[result.id];
+
+  } else {
+
+    // Move an incorrect word to the end of the queue.
+    delete s.pending[result.id];
+    s.pending[result.id] = true;
+
+  }
+
+  s[key] = null;
+
+  touchSession();
+  render();
+  window.scrollTo(0, 0);
+}
+
+/* ==================================================
+   13. TEST GENERATION
+   ================================================== */
+
+function recognitionOptions(word) {
+
+  const accepted = word.meanings.map(normalizeAnswer);
+
+  const pool = WORDS.filter(other => {
+
+    if (other.id === word.id) return false;
+
+    return !other.meanings.some(m =>
+      accepted.includes(normalizeAnswer(m))
+    );
+
+  });
+
+  const samePos = shuffle(
+    pool.filter(other => other.pos === word.pos)
+  );
+
+  const otherPos = shuffle(
+    pool.filter(other => other.pos !== word.pos)
+  );
+
+  const options = new Set([primaryMeaning(word)]);
+
+  for (const item of [...samePos, ...otherPos]) {
+
+    options.add(primaryMeaning(item));
+
+    if (options.size === 4) break;
+  }
+
+  return shuffle([...options]);
+}
+
+function makeQuestion(id, type) {
+
+  const word = WORD_MAP[id];
+
+  const q = {
+    id,
+    type,
+    options: []
+  };
+
+  if (type === "recognition") {
+    q.options = recognitionOptions(word);
+  }
+
+  if (type === "context") {
+    q.options = shuffle([
+      word.word,
+      ...word.distractors
+    ]);
+  }
+
+  return q;
+}
+
+function buildTest(day) {
+
+  const ids = shuffle(day.ids);
+
+  const recall = ids.slice(0, 10)
+    .map(id => makeQuestion(id, "recall"));
+
+  const recognition = ids.slice(10, 15)
+    .map(id => makeQuestion(id, "recognition"));
+
+  const context = ids.slice(15, 20)
+    .map(id => makeQuestion(id, "context"));
+
+  // Recall first to avoid showing recognition cues.
+  return [
+    ...shuffle(recall),
+    ...shuffle(recognition),
+    ...shuffle(context)
+  ];
+}
+
+function startTest() {
+
+  const s = ensureSession();
+
+  if (!s) return;
+
+  if (s.currentTest) {
+    navigate("test");
+    return;
+  }
+
+  const status = missionStatus(s);
+
+  if (!status.learned) {
+    toast("신규 단어 학습을 먼저 완료해 주세요.");
+    return;
+  }
+
+  if (!status.reviewed) {
+    toast("예정된 복습을 먼저 완료해 주세요.");
+    return;
+  }
+
+  if (
+    s.attempts.length > 0 &&
+    Object.keys(s.pending).length > 0
+  ) {
+    toast("재시험 전에 취약 단어를 복습해 주세요.");
+    navigate("fix");
+    return;
+  }
+
+  s.currentTest = {
+    startedAt: now(),
+    questions: buildTest(getDay()),
+    index: 0,
+    answers: [],
+    draft: ""
+  };
+
+  touchSession();
+  navigate("test");
+}
+
+/* ==================================================
+   14. DAILY TEST SCREEN
+   ================================================== */
+
+function typeLabel(type) {
+
+  return {
+    recall: "의미 회상",
+    recognition: "의미 인식",
+    context: "문맥 적용"
+  }[type];
+}
+
+function renderTest() {
+
+  const s = session();
+  const test = s.currentTest;
+
+  if (!test) {
+    return `
+      <section class="card center">
+        <h2>Daily Test</h2>
+
+        <p class="muted" style="margin:12px 0">
+          신규 학습과 복습을 완료한 후 응시하세요.
+        </p>
+
+        <button class="btn full"
+                data-action="startTest">
+          시험 시작
+        </button>
+      </section>
+    `;
+  }
+
+  const q = test.questions[test.index];
+  const word = WORD_MAP[q.id];
+
+  let body = "";
+
+  if (q.type === "recall") {
+
+    body = `
+      <div class="word-panel">
+        <div class="word">${esc(word.word)}</div>
+      </div>
+
+      <p class="center muted">
+        한국어 의미를 직접 입력하세요.
+      </p>
+
+      <input class="input"
+             id="testAnswer"
+             value="${esc(test.draft || "")}"
+             placeholder="한국어 뜻 입력"
+             autocomplete="off">
+
+      <div class="grid" style="margin-top:14px">
+
+        <button class="btn outline"
+                data-action="testSkip">
+          모르겠어요
+        </button>
+
+        <button class="btn"
+                data-action="testSubmit">
+          다음 문제
+        </button>
+
+      </div>
+    `;
+
+  } else {
+
+    body = `
+      ${q.type === "recognition" ? `
+
+        <div class="word-panel">
+          <div class="word">${esc(word.word)}</div>
+        </div>
+
+        <p class="center muted">
+          올바른 의미를 선택하세요.
+        </p>
+
+      ` : `
+
+        <p class="muted" style="margin:15px 0">
+          빈칸에 가장 적절한 단어를 고르세요.
+        </p>
+
+        <p class="example"
+           style="font-size:19px;font-weight:700;margin-bottom:20px">
+          ${esc(word.sentence)}
+        </p>
+
+      `}
+
+      <div class="stack" style="margin-top:18px">
+
+        ${q.options.map((option, index) => `
+          <button class="option"
+                  data-action="testOption"
+                  data-index="${index}">
+            ${String.fromCharCode(65 + index)}.
+            ${esc(option)}
+          </button>
+        `).join("")}
+
+      </div>
+
+      <button class="btn outline full"
+              style="margin-top:12px"
+              data-action="testSkip">
+        모르겠어요
+      </button>
+    `;
+
+  }
+
+  return `
+    <section class="card">
+
+      <div class="between">
+
+        <div class="eyebrow">DAILY TEST</div>
+
+        <span class="tag">
+          ${test.index + 1}/${test.questions.length}
+        </span>
+
+      </div>
+
+      ${progressBar(
+        percent(test.index, test.questions.length)
+      )}
+
+      <div class="tag active">
+        ${typeLabel(q.type)}
+      </div>
+
+      ${body}
+
+      <div class="notice">
+        시험 중에는 정답을 공개하지 않습니다.
+        모든 문항을 완료하면 결과를 확인할 수 있습니다.
+      </div>
+
+    </section>
+
+    <button class="btn outline full"
+            data-action="home">
+      저장하고 나가기
+    </button>
+  `;
+}
+
+function submitTestAnswer(given) {
+
+  const s = session();
+  const test = s?.currentTest;
+
+  if (!test) return;
+
+  const q = test.questions[test.index];
+  const word = WORD_MAP[q.id];
+
+  let correct = false;
+
+  if (q.type === "recall") {
+    correct = checkMeaning(given, word);
+  }
+
+  if (q.type === "recognition") {
+    correct = given === primaryMeaning(word);
+  }
+
+  if (q.type === "context") {
+    correct = given === word.word;
+  }
+
+  test.answers.push({
+    id: q.id,
+    type: q.type,
+    given,
+    correct
+  });
+
+  test.index += 1;
+  test.draft = "";
+
+  touchSession();
+
+  if (test.index >= test.questions.length) {
+
+    finishTest();
+
+  } else {
+
+    render();
+    window.scrollTo(0, 0);
+
+  }
+}
+
+function finishTest() {
+
+  const s = session();
+  const test = s.currentTest;
+
+  if (!test) return;
+
+  const answers = test.answers;
+
+  const correctCount =
+    answers.filter(a => a.correct).length;
+
+  const score = Math.round(
+    correctCount / answers.length * 100
+  );
+
+  const byType = {};
+
+  ["recall", "recognition", "context"].forEach(type => {
+
+    const group = answers.filter(a => a.type === type);
+
+    byType[type] = {
+      correct: group.filter(a => a.correct).length,
+      total: group.length,
+      percent: percent(
+        group.filter(a => a.correct).length,
+        group.length
+      )
+    };
+
+  });
+
+  // Apply test results once, after all questions are finished.
+  answers.forEach(answer => {
+    registerResult(answer.id, answer.correct);
+  });
+
+  s.attempts.push({
+    score,
+    correctCount,
+    total: answers.length,
+    byType,
+    answers,
+    completedAt: now()
+  });
+
+  s.currentTest = null;
+
+  touchSession();
+
+  navigate("testResult");
+}
+
+/* ==================================================
+   15. TEST RESULT
+   ================================================== */
+
+function renderTestResult() {
+
+  const s = session();
+  const result = s.attempts.at(-1);
+
+  if (!result) {
+    return `<section class="card">시험 기록이 없습니다.</section>`;
+  }
+
+  const pass = result.score >= CONFIG.passingScore;
+
+  const wrongAnswers =
+    result.answers.filter(answer => !answer.correct);
+
+  return `
+    <section class="card center">
+
+      <div class="eyebrow">DAILY TEST RESULT</div>
+
+      <div style="font-size:54px;font-weight:900;color:
+        ${pass ? "var(--green)" : "var(--orange)"}">
+        ${result.score}<span style="font-size:22px">점</span>
+      </div>
+
+      <h2>${pass ? "Great work!" : "Keep practicing!"}</h2>
+
+      <p class="muted">
+        ${result.correctCount}/${result.total}문항 정답
+      </p>
+
+      <div class="notice">
+        ${pass
+          ? "시험 통과 기준을 충족했습니다. 남은 취약 단어를 확인하세요."
+          : "취약 단어를 재학습한 후 다시 시험에 응시하세요."}
+      </div>
+
+      <div class="grid">
+
+        ${stat("최초 점수",
+          `${s.attempts[0].score}점`)}
+
+        ${stat("최근 점수",
+          `${result.score}점`,
+          `${s.attempts.length}회 응시`)}
+
+      </div>
+
+    </section>
+
+    <section class="card">
+
+      <h3>유형별 정답률</h3>
+
+      ${["recall","recognition","context"].map(type => {
+
+        const value = result.byType[type];
+
+        return `
+          <div style="margin-top:14px">
+
+            <div class="between">
+              <span>${typeLabel(type)}</span>
+              <strong>${value.percent}%</strong>
+            </div>
+
+            ${progressBar(value.percent)}
+
+            <small>${value.correct}/${value.total} 정답</small>
+
+          </div>
+        `;
+
+      }).join("")}
+
+    </section>
+
+    <section class="card">
+
+      <h3>오답 확인 (${wrongAnswers.length}개)</h3>
+
+      ${wrongAnswers.length === 0
+        ? `<div class="empty">모든 문항을 맞혔습니다.</div>`
+        : wrongAnswers.map(answer => {
+
+          const word = WORD_MAP[answer.id];
+
+          return `
+            <div class="error-row">
+
+              <div class="between">
+                <span class="error-word">${esc(word.word)}</span>
+                <span class="tag">${typeLabel(answer.type)}</span>
+              </div>
+
+              ${answer.type === "context" ? `
+                <p class="example" style="font-size:14px;margin-top:5px">
+                  ${esc(word.sentence)}
+                </p>
+              ` : ""}
+
+              <p style="color:var(--red);font-size:13px">
+                내 답: ${esc(answer.given || "모르겠어요")}
+              </p>
+
+              <p style="color:var(--green);font-size:13px">
+                정답:
+                ${esc(answer.type === "context"
+                  ? word.word
+                  : word.meanings.join(", "))}
+              </p>
+
+              <p class="muted">
+                ${esc(word.collocation)}
+              </p>
+
+              ${answer.type === "context"
+                ? `<p class="translation">${esc(word.translation)}</p>`
+                : ""}
+
+            </div>
+          `;
+
+        }).join("")
+      }
+
+    </section>
+
+    <div class="stack">
+
+      ${Object.keys(s.pending).length ? `
+        <button class="btn full"
+                data-action="fix">
+          취약 단어 ${Object.keys(s.pending).length}개 재학습
+        </button>
+      ` : ""}
+
+      <button class="btn blue full"
+              data-action="report">
+        학습 결과 보고서
+      </button>
+
+      <button class="btn outline full"
+              data-action="home">
+        홈으로 돌아가기
+      </button>
+
+    </div>
+  `;
+}
+
+/* ==================================================
+   16. SCREENSHOT LEARNING REPORT
+   ================================================== */
+
+function checklistItem(label, complete) {
+  return `
+    <div class="report-check">
+      <span class="check-symbol
+                   ${complete ? "" : "pending"}">
+        ${complete ? "✓" : "○"}
+      </span>
+      ${esc(label)}
+    </div>
+  `;
+}
+
+function renderReport() {
+
+  const s = session();
+
+  if (!s) {
+    return `
+      <section class="card center">
+        <h2>Daily Learning Report</h2>
+
+        <p class="muted" style="margin:15px 0">
+          아직 학습 기록이 없습니다.
+        </p>
+
+        <button class="btn full"
+                data-action="home">
+          홈으로
+        </button>
+      </section>
+    `;
+  }
+
+  const day = getDay();
+  const status = missionStatus(s);
+
+  const first = s.attempts[0];
+  const latest = s.attempts.at(-1);
+
+  const learned = Object.keys(s.learned).length;
+
+  const reviewed = s.reviewIds
+    .filter(id => s.reviewDone[id]).length;
+
+  const weakIds = [...new Set([
+    ...Object.keys(s.pending),
+    ...Object.keys(s.errors)
+  ])].sort((a,b) => {
+
+    const pendingDifference =
+      Number(Boolean(s.pending[b])) -
+      Number(Boolean(s.pending[a]));
+
+    return pendingDifference ||
+      (s.errors[b] || 0) - (s.errors[a] || 0);
+
+  });
+
+  const weakWords = weakIds
+    .slice(0,5)
+    .map(id => WORD_MAP[id]?.word)
+    .filter(Boolean);
+
+  const reportDate = s.completedAt || s.updatedAt;
+
+  return `
+    <section class="card report" id="reportCard">
+
+      <div class="report-header">
+
+        <div class="report-logo">
+          TOEIC MISSION
+        </div>
+
+        <div class="report-status
+          ${status.complete ? "" : "incomplete"}">
+
+          ${status.complete
+            ? "✓ Mission Complete!"
+            : "Mission In Progress"}
+
+        </div>
+
+        <div class="muted" style="font-size:11px">
+          DAILY LEARNING REPORT
+        </div>
+
+      </div>
+
+      <div class="between report-meta">
+        <span class="muted">학습자</span>
+        <strong>${esc(s.name)}</strong>
+      </div>
+
+      <div class="between report-meta">
+        <span class="muted">학습 범위</span>
+        <strong>Day ${day.number} · ${esc(day.title)}</strong>
+      </div>
+
+      <div class="between report-meta">
+        <span class="muted">시작일</span>
+        <strong>${esc(dateKey(new Date(s.startedAt)))}</strong>
+      </div>
+
+      <div class="between report-meta">
+        <span class="muted">
+          ${status.complete ? "미션 완료" : "최근 기록"}
+        </span>
+        <strong>${esc(formatDate(reportDate))}</strong>
+      </div>
+
+      <div class="grid">
+
+        ${stat("신규 어휘", `${learned}/${day.ids.length}`)}
+
+        ${stat("예정 복습", `${reviewed}/${s.reviewIds.length}`)}
+
+        ${stat("최초 시험",
+          first ? `${first.score}점` : "미응시")}
+
+        ${stat("최종 시험",
+          latest ? `${latest.score}점` : "미응시")}
+
+        ${stat("미션 학습 시간",
+          minutes(s.activeSeconds))}
+
+        ${stat("시험 응시",
+          `${s.attempts.length}회`)}
+
+      </div>
+
+      <h3 style="font-size:12px;margin-bottom:5px">
+        미션 달성 현황
+      </h3>
+
+      ${checklistItem(
+        "신규 어휘 학습 완료", status.learned
+      )}
+
+      ${checklistItem(
+        "예정 복습 완료", status.reviewed
+      )}
+
+      ${checklistItem(
+        `시험 ${CONFIG.passingScore}점 이상`, status.passed
+      )}
+
+      ${checklistItem(
+        "취약 단어 재학습 완료", status.corrected
+      )}
+
+      ${s.currentTest ? `
+        <p style="font-size:11px;color:var(--orange)">
+          현재 시험 응시 중
+        </p>
+      ` : ""}
+
+      <div class="divider" style="margin:10px 0"></div>
+
+      <h3 style="font-size:12px">
+        최종 시험 유형별 정답률
+      </h3>
+
+      ${["recall","recognition","context"].map(type => {
+
+        const value = latest?.byType[type]?.percent;
+
+        return `
+          <div class="report-bar-row">
+
+            <span>${typeLabel(type)}</span>
+
+            <div class="mini-bar">
+              <div style="width:${value ?? 0}%"></div>
+            </div>
+
+            <span>${value === undefined ? "—" : value + "%"}</span>
+
+          </div>
+        `;
+
+      }).join("")}
+
+      <div class="divider" style="margin:10px 0"></div>
+
+      <h3 style="font-size:12px;margin-bottom:3px">
+        선생님과 다시 확인할 어휘
+      </h3>
+
+      <p style="font-size:12px;font-weight:700">
+        ${weakWords.length
+          ? esc(weakWords.join(" · "))
+          : "기록된 취약 어휘 없음"}
+      </p>
+
+      <p class="muted" style="font-size:10px;margin-top:3px">
+        미해결 취약 어휘 ${Object.keys(s.pending).length}개
+        · 취약 어휘는 누적 기록 기준
+      </p>
+
+      <div class="report-footer">
+        학습 기록 기반 자동 생성 · TOEIC MISSION
+      </div>
+
+    </section>
+
+    <div class="hide-on-capture">
+
+      <div class="notice center">
+
+        <strong>📷 오늘의 학습 결과 제출하기</strong>
+
+        <p style="margin-top:6px">
+          캡처 모드를 선택한 후 화면을 캡처하여
+          선생님에게 카카오톡으로 보내주세요.
+        </p>
+
+      </div>
+
+      <div class="stack">
+
+        <button class="btn full"
+                data-action="capture">
+          캡처 모드
+        </button>
+
+        <button class="btn outline full"
+                data-action="copyReport">
+          결과 텍스트 복사
+        </button>
+
+        <button class="btn outline full"
+                data-action="home">
+          홈으로 돌아가기
+        </button>
+
+      </div>
+
+    </div>
+  `;
+}
+
+function reportText() {
+
+  const s = session();
+  const status = missionStatus(s);
+
+  const first = s.attempts[0];
+  const latest = s.attempts.at(-1);
+
+  const weakWords = [...new Set([
+    ...Object.keys(s.pending),
+    ...Object.keys(s.errors)
+  ])].map(id => WORD_MAP[id]?.word)
+    .filter(Boolean);
+
+  return [
+    "[TOEIC MISSION 학습 결과]",
+    `학습자: ${s.name}`,
+    `학습 범위: Day ${s.day} ${getDay().title}`,
+    `시작일: ${dateKey(new Date(s.startedAt))}`,
+    `최근 기록: ${formatDate(s.updatedAt)}`,
+    `미션: ${status.complete ? "완료" : "진행 중"}`,
+    `신규 학습: ${Object.keys(s.learned).length}/${getDay().ids.length}`,
+    `복습: ${s.reviewIds.filter(id => s.reviewDone[id]).length}/${s.reviewIds.length}`,
+    `최초 시험: ${first ? first.score + "점" : "미응시"}`,
+    `최종 시험: ${latest ? latest.score + "점" : "미응시"}`,
+    `응시 횟수: ${s.attempts.length}회`,
+    `학습 시간: ${minutes(s.activeSeconds)}`,
+    `취약 어휘: ${weakWords.join(", ") || "없음"}`,
+    `미해결 취약 단어: ${Object.keys(s.pending).length}개`
+  ].join("\n");
+}
+
+async function copyReport() {
+
+  const text = reportText();
+
+  try {
+
+    await navigator.clipboard.writeText(text);
+    toast("학습 결과를 복사했습니다.");
+
+  } catch {
+
+    const textarea = document.createElement("textarea");
+
+    textarea.value = text;
+
+    document.body.appendChild(textarea);
+
+    textarea.select();
+
+    let copied = false;
+
+    try {
+      copied = document.execCommand("copy");
+    } catch {}
+
+    textarea.remove();
+
+    if (copied) {
+      toast("학습 결과를 복사했습니다.");
+    } else {
+      window.prompt("아래 내용을 복사해 주세요.", text);
+    }
+
+  }
+}
+
+/* ==================================================
+   17. ERROR NOTEBOOK
+   ================================================== */
+
+function renderErrors() {
+
+  const records = Object.entries(state.wordRecords)
+    .filter(([id, record]) => {
+
+      return WORD_MAP[id] && (
+        record.wrongCount > 0 ||
+        record.rating === "again" ||
+        record.rating === "hard"
+      );
+
+    })
+    .sort((a,b) => b[1].wrongCount - a[1].wrongCount);
+
+  return `
+    <section class="card">
+
+      <div class="eyebrow">MY ERROR NOTES</div>
+
+      <h2>누적 취약 어휘</h2>
+
+      <p class="muted">
+        지금까지 틀렸거나 헷갈렸던 단어 ${records.length}개
+      </p>
+
+      <div class="divider"></div>
+
+      ${records.length
+        ? records.map(([id, record]) => {
+
+          const word = WORD_MAP[id];
+
+          const due = record.due <= dateKey();
+
+          return `
+            <div class="error-row">
+
+              <div class="between">
+
+                <div>
+                  <div class="error-word">
+                    ${esc(word.word)}
+                  </div>
+
+                  <div class="muted">
+                    ${esc(word.meanings.slice(0,3).join(", "))}
+                  </div>
+                </div>
+
+                <button class="audio-btn"
+                        data-action="speakWord"
+                        data-id="${id}">
+                  🔊
+                </button>
+
+              </div>
+
+              <p style="font-size:13px;margin:6px 0">
+                ${esc(word.collocation)}
+              </p>
+
+              <div class="between">
+
+                <span class="tag"
+                      style="color:var(--red)">
+                  누적 오답 ${record.wrongCount}회
+                </span>
+
+                <span class="tag ${due ? "active" : ""}">
+                  ${due
+                    ? "복습 예정"
+                    : `다음 복습 ${esc(record.due)}`}
+                </span>
+
+              </div>
+
+            </div>
+          `;
+
+        }).join("")
+        : `<div class="empty">아직 취약 어휘가 없습니다.</div>`
+      }
+
+    </section>
+
+    <button class="btn outline full"
+            data-action="home">
+      홈으로 돌아가기
+    </button>
+  `;
+}
+
+/* ==================================================
+   18. SETTINGS AND BACKUP
+   ================================================== */
+
+function renderSettings() {
+
+  return `
+    <section class="card">
+
+      <div class="eyebrow">SETTINGS</div>
+
+      <h2>학습 데이터 관리</h2>
+
+      <div class="notice">
+
+        모든 학습 기록은 현재 브라우저에 저장됩니다.
+        다른 스마트폰이나 브라우저와 자동 동기화되지 않습니다.
+
+      </div>
+
+      <div class="stack">
+
+        <button class="btn full"
+                data-action="export">
+          학습 기록 백업 파일 저장
+        </button>
+
+        <button class="btn outline full"
+                data-action="import">
+          백업 파일 불러오기
+        </button>
+
+      </div>
+
+      <div class="divider"></div>
+
+      <h3>초기화</h3>
+
+      <p class="muted" style="margin:8px 0 14px">
+        초기화하면 기존 학습 기록과 시험 점수가 모두 삭제됩니다.
+      </p>
+
+      <button class="btn red full"
+              data-action="reset">
+        전체 학습 기록 초기화
+      </button>
+
+    </section>
+
+    <section class="card">
+
+      <h3>About TOEIC MISSION</h3>
+
+      <div class="divider"></div>
+
+      <p class="muted">수록 어휘: ${WORDS.length}개</p>
+
+      <p class="muted">학습 과정: ${DAYS.length}일</p>
+
+      <p class="muted">
+        시험 통과 기준: ${CONFIG.passingScore}점
+      </p>
+
+      <p class="muted">
+        복습 간격: 1일 → 3일 → 7일 → 14일
+      </p>
+
+      <p class="muted" style="margin-top:10px">
+        복습 간격은 정오답에 따라 조정됩니다.
+        같은 날짜의 반복 정답만으로 복습 간격이 늘어나지 않습니다.
+      </p>
+
+      <p class="muted" style="margin-top:10px">
+        한국어 직접 입력은 등록된 유사 의미와 비교하여 채점합니다.
+        등록되지 않은 표현은 의미가 같더라도 오답으로 판정될 수 있습니다.
+      </p>
+
+      <p class="muted" style="margin-top:10px">
+        본 앱은 토익 스타일의 자체 제작 학습 자료를 사용하며
+        공식 TOEIC 시험 또는 기출문제를 제공하지 않습니다.
+      </p>
+
+    </section>
+
+    <button class="btn outline full"
+            data-action="home">
+      홈으로 돌아가기
+    </button>
+  `;
+}
+
+function exportBackup() {
+
+  save();
+
+  const blob = new Blob(
+    [JSON.stringify(state, null, 2)],
+    {type:"application/json"}
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement("a");
+
+  a.href = url;
+
+  a.download =
+    `TOEIC_MISSION_${dateKey()}_backup.json`;
+
+  document.body.appendChild(a);
+
+  a.click();
+  a.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function validateBackup(data) {
+
+  if (
+    !data ||
+    data.version !== CONFIG.version ||
+    typeof data.name !== "string" ||
+    !data.sessions ||
+    typeof data.sessions !== "object" ||
+    !data.wordRecords ||
+    typeof data.wordRecords !== "object"
+  ) {
+    return false;
+  }
+
+  for (const [key,s] of Object.entries(data.sessions)) {
+
+    if (
+      !getDay(key) ||
+      !s ||
+      Number(s.day) !== Number(key) ||
+      typeof s.name !== "string" ||
+      !s.learned ||
+      !s.reviewDone ||
+      !s.pending ||
+      !s.errors ||
+      !Array.isArray(s.reviewIds) ||
+      !Array.isArray(s.attempts) ||
+      !Number.isFinite(s.activeSeconds) ||
+      s.activeSeconds < 0
+    ) {
+      return false;
+    }
+
+    const ids = [
+      ...Object.keys(s.learned),
+      ...Object.keys(s.reviewDone),
+      ...Object.keys(s.pending),
+      ...Object.keys(s.errors),
+      ...s.reviewIds
+    ];
+
+    if (ids.some(id => !WORD_MAP[id])) {
+      return false;
+    }
+
+    for (const attempt of s.attempts) {
+
+      if (
+        !Number.isFinite(attempt.score) ||
+        attempt.score < 0 ||
+        attempt.score > 100 ||
+        !attempt.byType ||
+        !Array.isArray(attempt.answers)
+      ) {
+        return false;
+      }
+    }
+
+    if (s.currentTest) {
+
+      const t = s.currentTest;
+
+      if (
+        !Array.isArray(t.questions) ||
+        !Array.isArray(t.answers) ||
+        !Number.isInteger(t.index) ||
+        t.index < 0 ||
+        t.index >= t.questions.length ||
+        t.questions.some(q => !WORD_MAP[q.id])
+      ) {
+        return false;
+      }
+    }
+  }
+
+  for (const [id,r] of Object.entries(data.wordRecords)) {
+
+    if (
+      !WORD_MAP[id] ||
+      !r ||
+      typeof r.due !== "string" ||
+      typeof r.lastPractice !== "string" ||
+      !Number.isFinite(r.level) ||
+      r.level < 0 ||
+      r.level >= CONFIG.reviewIntervals.length ||
+      !Number.isFinite(r.wrongCount)
+    ) {
+      return false;
+    }
+
+  }
+
+  return true;
+}
+
+$("#backupInput").addEventListener("change", async event => {
+
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  try {
+
+    const data = JSON.parse(await file.text());
+
+    if (!validateBackup(data)) {
+      throw new Error("Invalid backup");
+    }
+
+    if (!window.confirm(
+      "현재 학습 기록을 백업 파일의 기록으로 교체할까요?"
+    )) {
+      return;
+    }
+
+    state = {
+      ...data,
+      selectedDay: getDay(data.selectedDay)
+        ? data.selectedDay
+        : 1,
+      view: "home"
+    };
+
+    save();
+    navigate("home");
+
+    toast("학습 기록을 복원했습니다.");
+
+  } catch (error) {
+
+    toast("유효하지 않은 백업 파일입니다.");
+
+  } finally {
+
+    event.target.value = "";
+
+  }
+
+});
+
+/* ==================================================
+   19. ACTIVE STUDY TIME
+   ================================================== */
+
+let lastInteraction = Date.now();
+
+const STUDY_VIEWS = new Set([
+  "learn",
+  "review",
+  "fix",
+  "test"
+]);
+
+document.addEventListener("pointerdown", () => {
+  lastInteraction = Date.now();
+});
+
+document.addEventListener("keydown", () => {
+  lastInteraction = Date.now();
+});
+
+let timerTicks = 0;
+let lastTimerTime = Date.now();
+
+setInterval(() => {
+
+  const current = Date.now();
+  const elapsed = current - lastTimerTime;
+
+  lastTimerTime = current;
+
+  const s = session();
+
+  if (
+    s &&
+    STUDY_VIEWS.has(state.view) &&
+    document.visibilityState === "visible" &&
+    current - lastInteraction <
+      CONFIG.inactivitySeconds * 1000 &&
+    elapsed < 3000
+  ) {
+
+    let active = true;
+
+    if (
+      state.view === "learn" &&
+      Object.keys(s.learned).length >= getDay().ids.length
+    ) {
+      active = false;
+    }
+
+    if (state.view === "review" && !practiceId("review")) {
+      active = false;
+    }
+
+    if (state.view === "fix" && !practiceId("fix")) {
+      active = false;
+    }
+
+    if (state.view === "test" && !s.currentTest) {
+      active = false;
+    }
+
+    if (active) {
+
+      s.activeSeconds += 1;
+      timerTicks += 1;
+
+      if (timerTicks >= 5) {
+        timerTicks = 0;
+        save();
+      }
+
+    }
+
+  }
+
+}, 1000);
+
+document.addEventListener("visibilitychange", () => {
+
+  if (document.visibilityState === "hidden") {
+    save();
+  } else {
+    lastTimerTime = Date.now();
+    lastInteraction = Date.now();
+  }
+
+});
+
+window.addEventListener("pagehide", save);
+
+/* ==================================================
+   20. GLOBAL EVENT HANDLERS
+   ================================================== */
+
+document.addEventListener("input", event => {
+
+  if (event.target.id === "learnerName") {
+
+    state.name = event.target.value.slice(0,30);
+
+    save();
+
+  }
+
+  if (event.target.id === "testAnswer") {
+
+    const s = session();
+
+    if (s?.currentTest) {
+
+      s.currentTest.draft = event.target.value;
+
+      save();
+
+    }
+  }
+
+});
+
+document.addEventListener("keydown", event => {
+
+  if (event.key !== "Enter" || event.isComposing) {
+    return;
+  }
+
+  if (event.target.id === "practiceAnswer") {
+
+    event.preventDefault();
+
+    const value = event.target.value.trim();
+
+    if (!value) {
+      toast("뜻을 입력하거나 모르겠어요를 선택하세요.");
+      return;
+    }
+
+    gradePractice(state.view, value);
+  }
+
+  if (event.target.id === "testAnswer") {
+
+    event.preventDefault();
+
+    const value = event.target.value.trim();
+
+    if (!value) {
+      toast("뜻을 입력하거나 모르겠어요를 선택하세요.");
+      return;
+    }
+
+    submitTestAnswer(value);
+  }
+
+});
+
+document.addEventListener("click", event => {
+
+  // Tap the report to leave screenshot mode.
+  if (document.body.classList.contains("capture-mode")) {
+
+    document.body.classList.remove("capture-mode");
+
+    return;
+  }
+
+  const button = event.target.closest("[data-action]");
+
+  if (!button || button.disabled) return;
+
+  const action = button.dataset.action;
+  const id = button.dataset.id;
+  const mode = button.dataset.mode;
+
+  switch (action) {
+
+    case "home":
+      navigate("home");
+      break;
+
+    case "selectDay":
+      state.selectedDay = Number(button.dataset.day);
+      navigate("home");
+      break;
+
+    case "learn":
+      navigate("learn", true);
+      break;
+
+    case "review":
+      navigate("review", true);
+      break;
+
+    case "fix":
+      navigate("fix", true);
+      break;
+
+    case "report":
+
+      if (!session()) {
+        toast("학습을 시작한 후 보고서를 확인할 수 있습니다.");
+      } else {
+        navigate("report");
+      }
+
+      break;
+
+    case "errors":
+      navigate("errors");
+      break;
+
+    case "settings":
+      navigate("settings");
+      break;
+
+    case "rate":
+      rateWord(id, button.dataset.rating);
+      break;
+
+    case "speakWord":
+      if (WORD_MAP[id]) {
+        speak(WORD_MAP[id].word);
+      }
+      break;
+
+    case "speakSentence":
+      if (WORD_MAP[id]) {
+
+        const word = WORD_MAP[id];
+
+        speak(
+          word.sentence.replace("______", word.word)
+        );
+      }
+      break;
+
+    case "practiceSubmit": {
+
+      const value = $("#practiceAnswer")?.value.trim();
+
+      if (!value) {
+        toast("한국어 뜻을 입력해 주세요.");
+        return;
+      }
+
+      gradePractice(mode, value);
+      break;
+    }
+
+    case "practiceSkip":
+      gradePractice(mode, "");
+      break;
+
+    case "practiceNext":
+      advancePractice(mode);
+      break;
+
+    case "startTest":
+      startTest();
+      break;
+
+    case "testSubmit": {
+
+      const value = $("#testAnswer")?.value.trim();
+
+      if (!value) {
+        toast("한국어 뜻을 입력해 주세요.");
+        return;
+      }
+
+      submitTestAnswer(value);
+      break;
+    }
+
+    case "testOption": {
+
+      const test = session()?.currentTest;
+
+      if (!test) return;
+
+      const question = test.questions[test.index];
+
+      const answer = question.options[
+        Number(button.dataset.index)
+      ];
+
+      if (answer !== undefined) {
+        submitTestAnswer(answer);
+      }
+
+      break;
+    }
+
+    case "testSkip":
+      submitTestAnswer("");
+      break;
+
+    case "capture":
+
+      document.body.classList.add("capture-mode");
+
+      window.scrollTo(0,0);
+
+      toast("캡처 후 화면을 터치하면 돌아갑니다.");
+
+      break;
+
+    case "copyReport":
+      copyReport();
+      break;
+
+    case "export":
+      exportBackup();
+      break;
+
+    case "import":
+      $("#backupInput").click();
+      break;
+
+    case "reset":
+
+      if (window.confirm(
+        "모든 학습 기록을 삭제할까요? 이 작업은 되돌릴 수 없습니다."
+      )) {
+
+        state = freshState();
+
+        save();
+        navigate("home");
+
+        toast("학습 기록이 초기화되었습니다.");
+      }
+
+      break;
+
+  }
+
+});
+
+/* ==================================================
+   21. INITIALIZATION
+   ================================================== */
+
+save();
+render();
+
+</script>
+
+</body>
+</html>
